@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Longest Wait: sponsor the pets others pass by</title>
+<style>
+:root{--ink:#20302b;--mute:#5b6b65;--bg:#faf7f1;--card:#fff;--line:#ddd6c8;--go:#1d6b52;--warm:#b4501f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:20px 0 8px}h2{margin:36px 0 8px}
+p{max-width:68ch}.note{background:#fff1d9;border:1px solid #e8c98f;border-radius:8px;padding:10px 14px}.mute{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:20px}.card p,.card ul{margin:0}.card ul{padding-left:18px;font-size:14px}
+.risk{color:var(--warm);font-weight:600}progress{width:100%;height:10px;accent-color:var(--go)}
+button{background:var(--go);color:#fff;border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer}button.alt{background:#fff;color:var(--go);border:1px solid var(--go)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e39a5f;outline-offset:2px}
+.card button{margin-top:auto}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;align-items:end}
+label{display:grid;gap:4px;font-size:14px}input,select{font:inherit;padding:9px;border:1px solid #aaa38f;border-radius:7px;width:100%;background:#fff}
+table{border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:5px 16px 5px 0;text-align:left;font-size:14px}
+</style>
+<main>
+<h1>Sponsor the pets others pass by</h1>
+<p>Some pets wait far longer for a home, and their care costs keep adding up. Longest Wait estimates who is likely to wait over 100 days, so support reaches them first.</p>
+<p class="note"><b>Demo.</b> The pets are invented and sponsorships are simulated. No money is taken and nothing you enter leaves this page.</p>
+<h2>Who needs a sponsor first</h2>
+<div class="row"><label>Your monthly amount<select id="amt"><option value="30" selected>RM30</option><option value="50">RM50</option><option value="100">RM100</option><option value="250">RM250</option></select></label>
+<button id="next">Sponsor whoever needs it most</button><button class="alt" id="reset">Reset demo</button></div>
+<p id="status" role="status" aria-live="polite"></p><div class="grid" id="pets"></div>
+<h2>For shelters: add a pet</h2>
+<p>Enter the facts from a listing. The estimate runs in your browser.</p><form id="f"></form>
+<h2>What could it raise?</h2>
+<p>Put in your own numbers. These are assumptions, not results: Longest Wait has not been tested with real donors.</p><form id="calc"></form><p id="calcout" role="status" aria-live="polite"></p>
+<p class="mute">SPCA Selangor gives RM415 as the monthly cost of housing a dog and RM250 for a cat (<a href="https://www.spca.org.my/">SPCA Selangor</a>), and uses RM30 a month as its example of a regular gift (<a href="https://www.spca.org.my/wp-content/uploads/2024/03/CSR-@-SPCA-Selangor.pdf">its 2024 corporate giving guide</a>). The 6.5% fee is Billplz's card auto-debit rate of 2.3% plus RM1.25, worked out on RM30 (<a href="https://main.billplz.com/pricing">Billplz pricing</a>). Keeping 97% of sponsors each month is close to the 71% of monthly donors still giving after a year in a mostly US study (<a href="https://mrbenchmarks.com/fundraising/">M+R Benchmarks</a>). Visitors and the 0.5% who sign up are our guesses.</p>
+<h2>How far to trust this</h2><div id="trust"></div>
+</main>
+<script src="model.js"></script><script src="score.js"></script><script src="calc.js"></script><script src="app.js"></script></html>
